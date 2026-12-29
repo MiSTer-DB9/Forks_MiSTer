@@ -1130,7 +1130,8 @@ def add_joydb_remap_defaults(text: str) -> tuple[str, bool]:
     changed = False
     old = REMAP_DEFAULTS_BLOCK_RE.search(text)
     if old:
-        if old.group(0) != block:
+        # "Set by hand": core without a CONF_STR J1 list, table taken from its MRAs.
+        if old.group(0) != block and '// Set by hand' not in old.group(0):
             text = text[:old.start()] + block + text[old.end():]
             changed = True
     else:
